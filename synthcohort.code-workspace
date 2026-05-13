@@ -1,0 +1,39 @@
+{
+  "folders": [
+    { "name": "🏠 root",     "path": "." },
+    { "name": "⚙️ backend",  "path": "backend" },
+    { "name": "🖼 frontend", "path": "frontend" },
+    { "name": "📚 docs",     "path": "docs" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/lib": true,
+      "**/*.ppu": true,
+      "**/*.o": true,
+      "**/*.compiled": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    },
+    "files.associations": {
+      "*.lpr": "pascal",
+      "*.pas": "pascal",
+      "*.pp": "pascal",
+      "*.inc": "pascal",
+      "*.lpi": "xml",
+      "*.lpk": "xml"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "alefragnani.pascal",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "ms-azuretools.vscode-docker",
+      "ms-vscode-remote.remote-containers"
+    ]
+  }
+}

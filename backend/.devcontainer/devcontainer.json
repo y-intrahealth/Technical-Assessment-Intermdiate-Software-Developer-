@@ -1,0 +1,52 @@
+{
+  "name": "SynthCohort Backend (Lazarus / FPC)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "SynthCohort API",
+      "onAutoForward": "notify"
+    }
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "alefragnani.pascal",
+        "ms-azuretools.vscode-docker",
+        "GitHub.vscode-pull-request-github",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.associations": {
+          "*.lpr": "pascal",
+          "*.pas": "pascal",
+          "*.pp": "pascal",
+          "*.inc": "pascal",
+          "*.lfm": "ini",
+          "*.lpi": "xml"
+        },
+        "pascal.format.engine": "ptop",
+        "[pascal]": {
+          "editor.tabSize": 2,
+          "editor.insertSpaces": true,
+          "editor.rulers": [100]
+        }
+      }
+    }
+  },
+  "postCreateCommand": "lazbuild --version && fpc -h | head -2 && echo 'Dev container ready. Build with: lazbuild --build-mode=Release src/synthcohort.lpi'",
+  "containerEnv": {
+    "DB_PATH": "/data/synthcohort.db",
+    "PORT": "8080"
+  },
+  "mounts": [
+    "source=synthcohort-devdata,target=/data,type=volume"
+  ]
+}

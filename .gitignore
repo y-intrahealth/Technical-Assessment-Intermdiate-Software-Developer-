@@ -1,0 +1,26 @@
+# Lazarus / FPC build artifacts
+backend/src/lib/
+backend/src/*.o
+backend/src/*.ppu
+backend/src/*.compiled
+backend/src/*.or
+backend/src/*.bak
+backend/src/backup/
+backend/src/synthcohort
+backend/src/*.res
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editor noise
+.DS_Store
+*.swp
+
+# Local Claude Code state
+.claude/
+
+# Local docker state
+*.db
+*.db-journal
