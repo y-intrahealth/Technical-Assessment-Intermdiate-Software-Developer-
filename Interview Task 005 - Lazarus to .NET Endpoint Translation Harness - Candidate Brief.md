@@ -1,9 +1,11 @@
-# Interview Task 006: Lazarus → .NET Endpoint Translation Harness — Candidate Brief
+# Interview Task 005: Lazarus → .NET Endpoint Translation Harness — Candidate Brief
 
 **Role:** Software Developer, Intermediate (.NET / Platform Modernization)
 **Company:** Intrahealth (a subsidiary of HEALWELL AI)
 **Format:** Take-home + walkthrough
 **Time budget:** ~2 hours of *your* time (thinking, steering, reviewing). The deliverable list is broad by design. It is more important to reason about what you decided to implement and why than to check every box.
+
+**Repo:** [github.com/y-intrahealth/Technical-Assessment-Intermdiate-Software-Developer](https://github.com/y-intrahealth/Technical-Assessment-Intermdiate-Software-Developer)
 
 ---
 
@@ -15,11 +17,15 @@ Rewriting endpoints by hand is slow and error-prone. The team will not accept a 
 
 Your task is to **design and build an AI harness that translates a single backend endpoint from Lazarus/Pascal to idiomatic ASP.NET Core**, with tests, and route the React app at the new endpoint with no behavioural change on the frontend. Pointing the API client at the new upstream is fine; refactoring the UI is not.
 
-### What we're testing
+---
 
-We are **not** asking you to hand-write a transpiler, and we are **not** scoring you on the size of the migrated surface.
+## What we're testing
 
-We want to see how you direct a coding agent to:
+**You are building a harness.** That is the artifact we grade. You are *not* sitting at a chat window playing the agent yourself, hand-steering Claude or Cursor through the migration prompt by prompt until the endpoint compiles.
+
+We are also **not** asking you to hand-write a transpiler, and we are **not** scoring you on the size of the migrated surface.
+
+What we want to see is a system that, when you invoke it, can:
 
 1. Ingest a Pascal route handler and the units it needs for context,
 2. Produce an idiomatic C# endpoint plus tests,
@@ -28,13 +34,20 @@ We want to see how you direct a coding agent to:
 
 **The orchestration is the point.** One small endpoint migrated well — harness clearly in the loop, tests passing, React UI still green — beats a tour of half-translated routes.
 
-Assume you are using Claude Code, Cursor, Codex, or similar. The 2-hour budget is for your *thinking and orchestration*, not typing speed.
+### Two distinct uses of AI in this exercise — keep them straight
+
+- **The harness uses an agent** to do the actual Pascal → C# translation. This is the graded artifact. The prompts, rubric, validation steps, retry policy, and stop conditions live *inside the harness* — as code, config, and prompt templates — not in your head and not in a chat scrollback.
+- **You may use AI tools to build the harness itself.** Claude Code, Cursor, Codex, Copilot — expected and encouraged. We want to see how you use AI tools to scaffold this kind of orchestration, so keep your prompts, your dead ends, and your "no, do it this way" moments. That workflow is part of the walkthrough.
+
+Hand-prompting an agent in real time to translate the endpoint is not the deliverable. A reproducible harness that does the prompting for you is.
+
+The 2-hour budget is for your *thinking and orchestration design*, not typing speed.
 
 ---
 
 ## The target
 
-You will work against the bundled **SynthCohort** monorepo (this project) — a Free Pascal / Lazarus backend on fpWeb + SQLdb (SQLite), a React + TypeScript + Vite frontend, and Docker Compose around both. See `README.md` for the stack and the 20-endpoint table.
+You will work against the bundled **SynthCohort** monorepo ([this project](https://github.com/y-intrahealth/Technical-Assessment-Intermdiate-Software-Developer)) — a Free Pascal / Lazarus backend on fpWeb + SQLdb (SQLite), a React + TypeScript + Vite frontend, and Docker Compose around both. See `README.md` for the stack and the 20-endpoint table.
 
 Lazarus/Free Pascal is dialect-compatible with Delphi and exercises the same idioms (`TComponent` data modules, `TSQLQuery`, `try/finally Free`, `fpjson`/`TJSONObject`). Treat SynthCohort as a stand-in for the real Delphi EMR.
 
@@ -46,9 +59,9 @@ The handler depends on the public surface of `datamod.pas` (the `TSQLite3Connect
 
 Setup:
 
-```bash
-git clone <this repo>
-cd LazarusProject
+```
+git clone https://github.com/y-intrahealth/Technical-Assessment-Intermdiate-Software-Developer.git
+cd Technical-Assessment-Intermdiate-Software-Developer
 docker compose up --build
 ```
 
@@ -93,6 +106,17 @@ A green parity suite plus a working React UI is the bar.
 
 ---
 
+## Practical guidance
+
+A few thoughts for your 2 hours:
+
+- **Don't boil the ocean.** Pick a slice and go deep. A harness that nails the prevalence endpoint with 2–3 edge cases handled well is more impressive than one that gestures at five endpoints superficially.
+- **Show your AI workflow.** We care about how you used AI tools to *build the harness* — not just the output. Save the prompts you fed Claude Code / Cursor / Codex, the dead ends, and the moments you course-corrected the tool. That story is part of the deliverable.
+- **The edge cases are a conversation starter.** You don't need to solve them all. You should have a point of view on which ones matter most for a production data-transfer platform that moves traffic between two backends, and why.
+- **SynthCohort is a means, not the goal.** We picked it because it's small, dialect-compatible with Delphi, and runs end-to-end in Docker. Don't spend your 2 hours becoming a Free Pascal expert — spend them showing us the machinery that lets AI agents become the SynthCohort expert.
+
+---
+
 ## Deliverables
 
 ### 1. The ticket (required)
@@ -111,8 +135,8 @@ GitHub repo with the harness, a scaffolded `dotnet new sln` / `webapi` / `xunit`
 - Retry once on failure
 - On green, flip the routing so the React app uses the .NET endpoint (whichever mechanism you chose)
 
-You should not hand-write the migrated C# endpoint or the tests. Steering the agent — prompts, rubric, retries, scoping, stub decisions — is in scope. Typing C# by hand is out.
+You should not hand-write the migrated C# endpoint or the tests, and you should not be sitting in a chat window prompting the agent through the translation step by step. The steering — prompts, rubric, retries, scoping, stub decisions — belongs *inside the harness*, not in your scrollback. Typing C# by hand is out. Real-time hand-prompting the translation is also out.
 
 ### 3. Walkthrough (required)
 
-15–20 minutes — pre-recorded video, live demo, or slide deck. Walk us through your design, trade-offs, the edge cases the endpoint actually exercised, and how you used AI to get there. Save your prompts and key transcripts.
+15–20 minutes — pre-recorded video, live demo, or slide deck. Walk us through your design, trade-offs, the edge cases the endpoint actually exercised, and how you used AI *to build the harness* — prompts, transcripts, the moments you redirected the tool. Save your prompts and key transcripts.
